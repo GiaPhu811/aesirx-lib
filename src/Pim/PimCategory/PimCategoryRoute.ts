@@ -5,6 +5,7 @@
 
 import AesirXApiInstance from '../../Gateway/Instance';
 import BaseRoute from '../../Abstract/BaseRoute';
+import { contentLanguageParam, contentLanguageDetailParam } from '../PimLanguage/PimContentLanguage';
 
 class PimCategoryRoute extends BaseRoute {
   option = 'reditem-category_product_category_60';
@@ -14,6 +15,7 @@ class PimCategoryRoute extends BaseRoute {
     return AesirXApiInstance.get(
       this.createRequestURL({
         option: this.option,
+        ...contentLanguageParam(),
         ...buildFilters,
       })
     );
@@ -46,6 +48,7 @@ class PimCategoryRoute extends BaseRoute {
       this.createRequestURL({
         option: this.option,
         id: id,
+        ...contentLanguageDetailParam(),
         ...dataFilter,
       })
     );
@@ -55,6 +58,7 @@ class PimCategoryRoute extends BaseRoute {
     return AesirXApiInstance.post(
       this.createRequestURL({
         option: this.option,
+        ...contentLanguageParam(),
       }),
       data
     );
@@ -64,6 +68,7 @@ class PimCategoryRoute extends BaseRoute {
     return AesirXApiInstance.put(
       this.createRequestURL({
         option: this.option,
+        ...contentLanguageDetailParam(),
       }),
       data,
       {

@@ -37,6 +37,7 @@ class CategoryItemModel extends BaseItemModel {
   parent_name = null;
   product_type_id = null;
   product_type_name = null;
+  translations : object = {};
 
   constructor(entity: any) {
     super(entity);
@@ -54,6 +55,7 @@ class CategoryItemModel extends BaseItemModel {
       this.created_time = entity[PIM_CATEGORY_DETAIL_FIELD_KEY.CREATED_TIME] ?? '';
       this.publish_up = entity[PIM_CATEGORY_DETAIL_FIELD_KEY.PUBLISH_UP] ?? '';
       this.children = entity[PIM_CATEGORY_DETAIL_FIELD_KEY.CHILDREN] ?? [];
+      this.translations = entity[PIM_CATEGORY_DETAIL_FIELD_KEY.TRANSLATIONS] ?? {};
       this.related_categories = entity[PIM_CATEGORY_DETAIL_FIELD_KEY.RELATED_CATEGORIES] ?? '';
       this.level = entity[PIM_CATEGORY_DETAIL_FIELD_KEY.LEVEL] ?? '';
       this.modified_time = entity[PIM_CATEGORY_DETAIL_FIELD_KEY.MODIFIED_TIME] ?? '';
@@ -89,6 +91,7 @@ class CategoryItemModel extends BaseItemModel {
       [PIM_CATEGORY_DETAIL_FIELD_KEY.PARENT_NAME]: this.parent_name,
       [PIM_CATEGORY_DETAIL_FIELD_KEY.PRODUCT_TYPE_ID]: this.product_type_id,
       [PIM_CATEGORY_DETAIL_FIELD_KEY.PRODUCT_TYPE_NAME]: this.product_type_name,
+      [PIM_CATEGORY_DETAIL_FIELD_KEY.TRANSLATIONS]: this.translations,
     };
   };
 

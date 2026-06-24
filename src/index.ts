@@ -57,6 +57,8 @@ export * from './Pim/PimDebtorGroup/PimDebtorGroup';
 export * from './Pim/PimField/PimField';
 export * from './Pim/PimFieldGroup/PimFieldGroup';
 export * from './Pim/PimProduct/PimProduct';
+export * from './Pim/PimLanguage/PimLanguage';
+export * from './Pim/PimLanguage/PimContentLanguage';
 export * from './Pim/PimProductPrice/PimProductPrice';
 export * from './Pim/PimTag/PimTag';
 export * from './Pim/PimUtils/PimUtils';
