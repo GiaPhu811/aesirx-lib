@@ -35,6 +35,9 @@ const refreshToken = (failedRequest: any) => {
   } else {
     refresh_token = Storage.getItem(AUTHORIZATION_KEY.REFRESH_TOKEN) ?? '';
   }
+  if (!refresh_token) {
+    return Promise.reject(failedRequest);
+  }
   const refreshTokenFormData = new URLSearchParams();
 
   refreshTokenFormData.append('grant_type', 'refresh_token');
@@ -52,13 +55,13 @@ const refreshToken = (failedRequest: any) => {
 
   const request = new AesirxAuthenticationApiService();
 
-  request.refreshToken(failedRequest, AUTHORIZED_CODE_URL, refreshTokenFormData, key);
+  return request.refreshToken(failedRequest, AUTHORIZED_CODE_URL, refreshTokenFormData, key);
 };
 
 const refreshAuthLogic: any = (failedRequest: any) => refreshToken(failedRequest);
 
 createAuthRefreshInterceptor(AesirXApiInstance, refreshAuthLogic, {
-  statusCodes: [401, 403],
+  statusCodes: [401],
   pauseInstanceWhileRefreshing: true,
 });
 

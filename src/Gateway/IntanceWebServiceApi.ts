@@ -48,7 +48,7 @@ const refreshToken = (failedRequest: any) => {
       AUTHORIZATION_KEY.WEBSERVICE_AUTHORIZED_TOKEN_HEADER,
     ],
   };
-  request.refreshToken(failedRequest, AUTHORIZED_CODE_URL, reqAuthFormData, key);
+  return request.refreshToken(failedRequest, AUTHORIZED_CODE_URL, reqAuthFormData, key);
 };
 
 const refreshAuthLogic: any = (failedRequest: any) => {
@@ -56,7 +56,7 @@ const refreshAuthLogic: any = (failedRequest: any) => {
 };
 
 createAuthRefreshInterceptor(AesirxWebServiceApiInstance, refreshAuthLogic, {
-  statusCodes: [401, 403],
+  statusCodes: [401],
   pauseInstanceWhileRefreshing: true,
 });
 
