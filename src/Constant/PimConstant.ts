@@ -34,6 +34,8 @@ const PIM_PRODUCT_DETAIL_FIELD_KEY: any = {
   MODIFIED_TIME: 'modified_time',
   PRODUCT_TYPE_ID: 'product_type_id',
   PRODUCT_TYPE_NAME: 'product_type_name',
+  WOO_PRODUCT_SYNC: 'woo_product_sync',
+  WOO_SYNC_ERROR: 'woo_sync_error',
 };
 
 const PIM_VARIANT_DETAIL_FIELD_KEY: any = {

@@ -25,6 +25,8 @@ class ProductItemModel extends BaseItemModel {
   product_type_id = null;
   product_type_name = null;
   translations: object = {};
+  woo_product_sync = false;
+  woo_sync_error = false;
 
   constructor(entity: any) {
     super(entity);
@@ -46,6 +48,8 @@ class ProductItemModel extends BaseItemModel {
       this.product_type_id = entity[PIM_PRODUCT_DETAIL_FIELD_KEY.PRODUCT_TYPE_ID] ?? '';
       this.product_type_name = entity[PIM_PRODUCT_DETAIL_FIELD_KEY.PRODUCT_TYPE_NAME] ?? '';
       this.translations = entity[PIM_PRODUCT_DETAIL_FIELD_KEY.TRANSLATIONS] ?? {};
+      this.woo_product_sync = entity[PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_PRODUCT_SYNC] === true;
+      this.woo_sync_error = entity[PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_SYNC_ERROR] === true;
     }
   }
 
@@ -88,6 +92,8 @@ class ProductItemModel extends BaseItemModel {
       [PIM_PRODUCT_DETAIL_FIELD_KEY.PRODUCT_TYPE_ID]: this.product_type_id,
       [PIM_PRODUCT_DETAIL_FIELD_KEY.PRODUCT_TYPE_NAME]: this.product_type_name,
       [PIM_PRODUCT_DETAIL_FIELD_KEY.TRANSLATIONS]: this.translations,
+      [PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_PRODUCT_SYNC]: this.woo_product_sync,
+      [PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_SYNC_ERROR]: this.woo_sync_error,
     };
   };
 
@@ -98,6 +104,8 @@ class ProductItemModel extends BaseItemModel {
       PIM_PRODUCT_DETAIL_FIELD_KEY.VARIANTS,
       PIM_PRODUCT_DETAIL_FIELD_KEY.CUSTOM_FIELDS,
       PIM_PRODUCT_DETAIL_FIELD_KEY.RELATED_CATEGORIES,
+      PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_PRODUCT_SYNC,
+      PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_SYNC_ERROR,
     ];
     Object.keys(PIM_PRODUCT_DETAIL_FIELD_KEY).forEach((index) => {
       if (
@@ -156,6 +164,8 @@ class ProductItemModel extends BaseItemModel {
     const excluded = [
       PIM_PRODUCT_DETAIL_FIELD_KEY.CUSTOM_FIELDS,
       PIM_PRODUCT_DETAIL_FIELD_KEY.TAGS,
+      PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_PRODUCT_SYNC,
+      PIM_PRODUCT_DETAIL_FIELD_KEY.WOO_SYNC_ERROR,
     ];
     Object.keys(PIM_PRODUCT_DETAIL_FIELD_KEY).forEach((index) => {
       if (
